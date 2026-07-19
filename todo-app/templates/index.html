@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared Todo List</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Shared Todo List</h1>
+    <p class="subtitle">Everyone who opens this page sees the same list — it lives on the server.</p>
+
+    <form class="add-form" action="{{ url_for('add') }}" method="post">
+      <input type="text" name="text" placeholder="What needs doing?" autofocus required>
+      <button type="submit">Add</button>
+    </form>
+
+    {% if todos %}
+    <ul class="todos">
+      {% for todo in todos %}
+      <li class="todo {{ 'done' if todo['done'] else '' }}">
+        <form action="{{ url_for('toggle', todo_id=todo['id']) }}" method="post" class="toggle-form">
+          <button type="submit" class="toggle-btn" aria-label="toggle">
+            {{ '✓' if todo['done'] else '' }}
+          </button>
+        </form>
+        <span class="todo-text">{{ todo['text'] }}</span>
+        <form action="{{ url_for('delete', todo_id=todo['id']) }}" method="post">
+          <button type="submit" class="delete-btn" aria-label="delete">✕</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No todos yet. Add one above.</p>
+    {% endif %}
+  </main>
+</body>
+</html>
